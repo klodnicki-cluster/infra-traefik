@@ -1,18 +1,1 @@
-{
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ],
-  "minimumReleaseAge": "28 days",
-  "automerge": true,
-  "packageRules": [
-    {
-      "description": "Major updates do not automerge",
-      "matchUpdateTypes": ["major"],
-      "automerge": false
-    }
-  ],
-  "postUpdateOptions": [
-    "helmUpdateSubChartDependencies"
-  ]
-}
+{"$schema":"https://docs.renovatebot.com/renovate-schema.json","extends":["config:recommended"],"minimumReleaseAge":"28 days","packageRules":[{"description":"Major updates do not automerge","matchUpdateTypes":["major"],"automerge":false},{"description":"Automerge stable minor and patch updates at 3am","matchUpdateTypes":["minor","patch"],"matchCurrentVersion":"!/^0/","automerge":true,"automergeSchedule":["* 3 * * *"]}],"postUpdateOptions":["helmUpdateSubChartDependencies"],"timezone":"America/New_York","platformAutomerge":false}
